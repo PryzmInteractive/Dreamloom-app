@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dream Loom Merge</string>
+    <string name="title_activity_main">Dream Loom Merge</string>
+    <string name="package_name">com.dreamloom.merge</string>
+    <string name="custom_url_scheme">com.dreamloom.merge</string>
+</resources>
