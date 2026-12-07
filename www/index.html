@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Dream Loom Merge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
 --cs:min(calc((min(100vw,520px) - 64px)/6),calc((100dvh - 392px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/7),76px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#board,#board *{touch-action:none}
 body{background:radial-gradient(120% 60% at 50% 0%,#2a2170,var(--bg) 65%);color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{z-index:0}#fx{z-index:7}
@@ -853,6 +854,14 @@ setSnd();placePending();render();
 const afterWake=()=>{if(!S.seenTut)showTut();else checkDaily()};
 if(!catchUp(S.last,Date.now(),afterWake))afterWake();
 }
+</script>
+<script>
+/* iPhone: stop pinch and double-tap zoom */
+(function(){var last=0;
+document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+})();
 </script>
 </body>
 </html>
